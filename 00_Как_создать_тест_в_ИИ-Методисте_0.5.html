@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как создать тест по лекциям · ИИ-Методист 0.5</title>
+<style>
+:root{--ink:#152f43;--sea:#00695c;--sub:#4c6374;--edge:#d7e1e6;--pale:#eaf6f3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#eff3f5;font:16px/1.49 "Segoe UI",Arial,sans-serif}
+html{scroll-padding-top:14px}
+main{width:min(970px,96%);margin:22px auto 50px}
+article{margin:20px auto;background:#fff;border:1px solid var(--edge);padding:clamp(16px,4vw,40px);border-radius:16px;box-shadow:0 3px 12px #112c3d08}
+header{margin-bottom:20px;border-bottom:1px solid var(--edge);padding-bottom:12px}
+h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h1,h2{font-size:clamp(27px,4.5vw,39px);margin:9px 0}
+h3{font-size:20px;margin:21px 0 7px}
+p{margin:6px 0 11px}p:last-child{margin-bottom:0}
+.label,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.label{font-size:13px;font-weight:700;color:var(--sea);letter-spacing:.065em;text-transform:uppercase}
+footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--edge);font-size:14px;color:var(--sub)}
+nav,.links{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}
+a{color:var(--sea);text-underline-offset:3px}
+nav a,button{background:#e8f3f1;color:#005c51;border:1px solid #c5dfd8;font:600 14px "Segoe UI",Arial,sans-serif;padding:7px 10px;border-radius:7px;cursor:pointer;text-decoration:none}
+button:hover,nav a:hover{background:#d6eae7}
+:focus-visible{outline:3px solid #377bcc;outline-offset:3px}
+code,.path{font:0.94em/1.45 Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+.path{display:block;color:#193e50;margin:6px 0}
+kbd{font:600 .92em "Segoe UI",Arial,sans-serif;display:inline-block;background:#f4f7f9;border:1px solid #c4d2da;border-bottom-width:2px;border-radius:4px;padding:0 6px}
+.box,aside,.cmd{border-radius:9px;margin:12px 0;padding:13px 16px}
+.box{background:var(--pale);border-left:4px solid var(--sea)}
+aside{background:#fff4db;color:#633f12;border-left:4px solid #d89323}
+.cmd{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#13384c;color:#fff;padding:11px 15px}
+.cmd code{font-size:1em;user-select:all;white-space:pre-wrap}
+.cmd button{flex:none;padding:6px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{border:1px solid var(--edge);border-radius:9px;padding:12px 15px}
+.tile b:first-child{color:var(--sea)}
+.small,small{font-size:14px;color:var(--sub)}
+ol,ul{padding-left:24px;margin:8px 0}
+li{margin:7px 0}
+li::marker{font-weight:bold;color:var(--sea)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0}
+td,th{text-align:left;padding:8px 9px;border-bottom:1px solid var(--edge);vertical-align:top}
+thead{background:#edf3f6}
+tbody th{font-weight:600;white-space:nowrap}
+abbr{text-decoration:none}
+tr,h3,.box,.cmd,aside,.tile{break-inside:avoid}
+h3{break-after:avoid}
+.nums td:nth-child(2),.nums td:nth-child(3),.nums th:nth-child(2),.nums th:nth-child(3){text-align:center}
+.flow{font-size:17px;font-weight:600;color:var(--sea)}
+.check label{display:flex;gap:10px;align-items:baseline;margin:6px 0}
+input[type=checkbox]{accent-color:var(--sea);width:16px;height:16px;flex:none;margin:0}
+@media(max-width:670px){main{margin:0 auto}.grid{grid-template-columns:1fr}.cmd{align-items:flex-start;flex-direction:column}td,th{padding:7px 4px;font-size:13px}tbody th{white-space:normal}.path,code{overflow-wrap:anywhere}footer{font-size:13px}}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+body{font:10pt/1.28 "Segoe UI",Arial,sans-serif;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:100%;margin:0}
+article{box-shadow:none;padding:0;border:0;margin:0;border-radius:0;break-before:page}
+article:first-child{break-before:auto}
+header{padding-bottom:6px;margin-bottom:8px}
+h1,h2{font-size:21pt;margin:5px 0}h3{margin:10px 0 4px;font-size:13pt}
+nav,button,footer a,.screen{display:none!important}
+footer,.label,.small,small{font-size:9pt}
+footer{padding-top:6px;margin-top:8px}
+p,li,.path,.check label{margin:4px 0}
+ol,ul{margin:5px 0}
+.grid{grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}
+.tile,.box,aside,.cmd{margin:6px 0;padding:6px 9px}
+.cmd{color:#102f40;border:1px solid #b2c7d1;background:#edf3f7}
+.flow{font-size:11pt}
+table{font-size:9.5pt;margin:7px 0}article:last-child{font-size:9.7pt}article:last-child h3{margin-top:8px}article:last-child .cmd{margin:5px 0;padding:5px 8px}td,th{padding:4px 6px}
+a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body><main>
+<article id="start"><header><div class="label"><span>ИИ-Методист 0.5 &nbsp; / &nbsp; Памятка преподавателя</span><span>01 / 04</span></div><h1>Как создать тест по лекциям</h1></header>
+<p>После установки откройте в Проводнике папку проекта. Имена лекций и номера ниже приведены для примера. Все файлы запуска лежат в ней.</p>
+<code class="path">…\ИИ-агент</code>
+<nav><a href="#start">1. Проба</a><a href="#bank">2. Банк</a><a href="#quality">3. Проверка</a><a href="#release">4. Выпуск</a><button type="button" onclick="window.print()">Печать</button></nav>
+<div class="box"><b>Если нужен тест для группы, переходите к <a href="#bank">шагу 2</a>.</b> Рабочий путь проходит через банк дисциплины, черновик и утверждение. Для знакомства начните с одной пробы ниже. Она занимает несколько минут и сохраняется отдельно.</div>
+<h3>Первая проба на лекции № 5 о программном обеспечении</h3>
+<ol>
+<li>Запустите <b>Ollama</b>. Если сомневаетесь, доступна ли модель, дважды щёлкните <b>03_Модель.cmd</b>. Дождитесь сообщения «Модель доступна».</li>
+<li>Дважды щёлкните <b>ИИ-Методист_0.5.cmd</b>. В меню введите <kbd>5</kbd> и нажмите <kbd>Enter</kbd>. Это выбор действия «Проба на одном фрагменте вашей лекции».</li>
+<li>Найдите в списке файл <b>«Лекция №5. Программное обеспечение ЭВМ и вычислительных систем.docx»</b>. Введите номер строки с этим файлом и нажмите <kbd>Enter</kbd>. В примере это <b>5</b>. После добавления других файлов номер может измениться.</li>
+<li>Найдите фрагмент «Процессы — это экземпляры работающих программ…» (абзацы 353–392). Введите <kbd>10</kbd> и нажмите <kbd>Enter</kbd>.</li>
+<li>Дождитесь сообщения «Проверка завершена». В открывшейся папке <code>_Пилот\Проверка05_…\_Результаты</code> прочитайте <b>Итог.txt</b> и посмотрите <b>Банк.xlsx</b>. Сверьте задания с лекцией по <a href="#quality">памятке проверки</a>.</li>
+</ol>
+<p class="flow">В учебном примере &nbsp; 5 → Enter → 5 → Enter → 10 → Enter</p>
+<p>Чтобы снова открыть результат, заново запустите меню и выберите <b>4</b>. Пункт <b>6</b> повторит последний сохранённый фрагмент лекции. Если вы меняли текст в Word, снова выберите <b>5</b>.</p>
+<h3>Как повторить испытания на восьми лекциях</h3>
+<p>Для каждой строки заново откройте меню, выберите пункт <b>5</b>, нужный файл и указанный фрагмент. Повторная генерация может дать другие вопросы.</p>
+<table class="nums"><thead><tr><th>Лекция и содержание фрагмента</th><th>Фрагмент</th><th>Абзацы</th></tr></thead><tbody><tr><th scope="row">№ 1 · Производительность и память</th><td><b>3</b></td><td>42–64</td></tr>
+<tr><th scope="row">№ 2 · Сетевой адаптер и шины</th><td><b>7</b></td><td>298–335</td></tr>
+<tr><th scope="row">№ 3 · Сумматоры и триггеры</th><td><b>3</b></td><td>39–67</td></tr>
+<tr><th scope="row">№ 4 · АЛУ и управление</th><td><b>2</b></td><td>26–53</td></tr>
+<tr><th scope="row">№ 5 · Процессы и функции ОС</th><td><b>10</b></td><td>353–392</td></tr>
+<tr><th scope="row">№ 6 · Устройство ЭВМ</th><td><b>2</b></td><td>31–72</td></tr>
+<tr><th scope="row">№ 7 · Конвейер процессора</th><td><b>2</b></td><td>17–61</td></tr>
+<tr><th scope="row">№ 8 · SSD, HDD и гибридные диски</th><td><b>2</b></td><td>35–67</td></tr></tbody></table>
+<p class="small">Сохраняйте итоговые отчёты у преподавателя. В них есть ответы.</p><footer><span>Архитектура компьютера и ОС &nbsp; · &nbsp; 1 из 4</span><a href="#bank">Далее → Создать рабочий банк</a></footer></article>
+<article id="bank"><header><div class="label"><span>ИИ-Методист 0.5 &nbsp; / &nbsp; Работа со всей дисциплиной</span><span>02 / 04</span></div><h2>Как наполнить рабочий банк</h2></header>
+<p>Банк — это набор заданий, из которого программа составляет варианты. Пробы из <code>_Пилот</code> служат для оценки качества. Переносить их файлы в папку дисциплины не нужно.</p>
+<h3>1. Проверьте материалы</h3>
+<p>Создайте в корне папку дисциплины, например <b>Архитектура компьютера и ОС</b>. Поместите туда свои лекции. Новые материалы сохраняйте в эту же папку в форматах DOCX, PPTX, PDF с текстом, TXT или MD. Для TXT и MD используйте кодировку UTF-8. Для схем и сканов добавляйте текстовое описание. Не кладите туда варианты и ключи.</p>
+<h3>2. Запустите наблюдение</h3>
+<div class="grid">
+<div class="tile"><b>Окно 1 · 04_Запуск.cmd</b><p>Запустите Ollama и откройте этот файл двойным щелчком. То же действие выполняет пункт <b>2</b> меню. Оставьте окно открытым. Программа начнёт обрабатывать все папки дисциплин.</p></div>
+<div class="tile"><b>Окно 2 · 05_Команда.cmd</b><p>Открывайте этот файл для каждой новой команды. То же действие выполняет пункт <b>3</b> меню. Выберите номер дисциплины, нажмите Enter, введите одну команду и снова нажмите Enter.</p></div>
+</div>
+<p>Если появилось «Наблюдение уже запущено», первое окно уже работает. Переходите ко второму. При включённом автозапуске первое окно может быть свёрнуто.</p>
+<h3>3. Проследите за обработкой</h3>
+<p>Через 10–15 секунд после того, как файлы перестанут меняться, проверьте папку</p>
+<code class="path">ИИ-агент\Архитектура компьютера и ОС\_Результаты</code>
+<table><thead><tr><th>Файл</th><th>Что смотреть</th></tr></thead><tbody>
+<tr><th>Ход работы.txt</th><td>Текущий фрагмент или тип задания, число записей и запросов. Чтобы обновить данные, откройте файл заново.</td></tr>
+<tr><th>Отчёт.txt</th><td>Ответ на команду, допуск по типам, номера тем, размер очереди, пауза и текущая редакция работы.</td></tr>
+<tr><th>Банк.xlsx</th><td>На листе «Задания» указаны код вопроса, текст, эталон, критерии, баллы, источник, цитата и статус.</td></tr>
+<tr><th>Журнал.txt</th><td>Причины пропусков и сведения о спорных фрагментах. Здесь можно выяснить, почему не получилось задание.</td></tr>
+</tbody></table>
+<h3>4. Получите сводку</h3>
+<p>Когда программа закончит обработку, откройте <b>05_Команда.cmd</b>. Выберите «Архитектура компьютера и ОС» по номеру. В поле «Введите команду» отправьте строку ниже.</p>
+<div class="cmd"><code>Покажи банк</code></div>
+<p>«Команда записана» означает, что запрос передан. Дождитесь ответа в <b>Отчёт.txt</b> перед следующей командой. Для перехода к проверке всего банка ориентируйтесь на строку «Задач в очереди: 0».</p>
+<aside><b>Если агент остановился.</b> После 120 обращений к модели за проход или при потере связи возможна пауза. При проблеме со связью проверьте Ollama через <b>03_Модель.cmd</b>. Через <b>05_Команда.cmd</b> отправьте <b>Продолжить</b>. При большой очереди это может потребоваться несколько раз.</aside>
+<p class="small screen">Кнопка «Копировать» в памятке только копирует текст. Вставьте его в окно команды и нажмите Enter. Если копирование недоступно, выделите строку и нажмите Ctrl+C.</p><footer><span>Архитектура компьютера и ОС &nbsp; · &nbsp; 2 из 4</span><a href="#quality">Далее → Проверить задания</a></footer></article>
+<article id="quality"><header><div class="label"><span>ИИ-Методист 0.5 &nbsp; / &nbsp; Контроль качества</span><span>03 / 04</span></div><h2>Как проверить и исправить задания</h2></header>
+<p>Откройте <b>Банк.xlsx → Задания</b>. У каждой строки есть свой код, например <code>Q00001</code>. Сначала решите вопрос сами, затем сравните результат с полями «Эталон», «Критерии» и «Пояснение». Проверьте, не оборваны ли слова. Откройте лекцию и прочитайте предложение до и после цитаты.</p>
+<aside><b>Проверяйте даже строки «Проверено агентом».</b> В предыдущих пробах по восьми лекциям из 32 принятых заданий только 8 прошли содержательную проверку без замечаний. Это результат проб, он не показывает размер вашего рабочего банка.</aside>
+<h3>Что проверить для каждого типа</h3>
+<table><thead><tr><th>Тип задания</th><th>Баллы</th><th>Контрольный вопрос преподавателя</th></tr></thead><tbody>
+<tr><th>Т1 · Дополнение</th><td>1</td><td>Можно ли восстановить конкретный термин? Не выдал ли его заголовок? Проверьте допустимые синонимы.</td></tr>
+<tr><th>Т2 · Свободное изложение</th><td>3</td><td>Запрошены ли три самостоятельных факта? За каждый полагается один балл. Нельзя дважды оценивать одну мысль.</td></tr>
+<tr><th>Т3 · Да или нет</th><td>1</td><td>Есть ли одно проверяемое утверждение о нужном объекте? В целом комплекте проверьте баланс «Да» и «Нет».</td></tr>
+<tr><th>Т4 · Один ответ</th><td>1</td><td>Только один вариант верен? Проверьте два остальных, единицы измерения и подсказки в формулировке.</td></tr>
+<tr><th>Т5 · Несколько ответов</th><td>2</td><td>Сверьте каждый вариант. Для неверного найдите прямое опровержение в лекции. Отсутствия упоминания недостаточно.</td></tr>
+<tr><th>Т6 · Соответствие</th><td>2</td><td>У каждого из трёх понятий есть собственное описание? Можно ли переставить два ответа без потери смысла?</td></tr>
+<tr><th>Т7 · Последовательность</th><td>2</td><td>Есть ли три действия со строгим порядком? Проверьте, понятны ли объект и границы процесса без лекции.</td></tr>
+</tbody></table>
+<h3>Как внести правку в рабочий банк</h3>
+<p>Запишите код нужной строки и <b>закройте Excel</b>. При обновлении Методист заново создаёт таблицу. Чтобы сохранить правку, воспользуйтесь <b>05_Команда.cmd</b>. Ниже два альтернативных действия. Замените <b>Q00001</b> своим кодом из банка дисциплины. Буква Q латинская.</p>
+<p><b>Сохранить тему и попросить новую формулировку</b></p>
+<div class="cmd"><code>Исправь Q00001 — укажи тип триггера и значения входов S и R</code></div>
+<p>При успехе агент сообщит новый код. Проверьте новую запись и соберите черновик заново. Если правка не получилась, прочитайте причину в отчёте.</p>
+<p><b>Исключить непригодное задание из отбора</b></p>
+<div class="cmd"><code>Отклони Q00001</code></div>
+<p>Если в черновике уже был этот вопрос, замените его или пересоберите работу. Номера вопросов в варианте и коды банка различаются.</p>
+<div class="box"><b>Как подготовить материал для Т6 и Т7.</b> В отдельном учебном файле завершайте каждое определение точкой. Для Т6 запишите 2, 3 и 4 бита цифрами. Для Т7 явно опишите один процесс. Пример по лекции № 4 приведён ниже.<p>«Сначала устройство управления считывает команду из памяти, затем дешифрирует команду, после этого генерирует управляющие сигналы».</p></div><footer><span>Архитектура компьютера и ОС &nbsp; · &nbsp; 3 из 4</span><a href="#release">Далее → Собрать и выпустить тест</a></footer></article>
+<article id="release"><header><div class="label"><span>ИИ-Методист 0.5 &nbsp; / &nbsp; От черновика до выдачи</span><span>04 / 04</span></div><h2>Как собрать и выдать тест</h2></header>
+<p>Пример для первой работы <b>РА-1</b>. Вы получите четыре варианта по семь вопросов, по одному каждого типа. Максимум за вариант — <b>12 баллов</b>. Каждую команду отправляйте отдельно через <b>05_Команда.cmd</b> при работающем наблюдении.</p>
+<h3>1. Выберите темы и запросите черновик</h3>
+<p>В <b>Отчёт.txt</b> найдите раздел «Темы». В примере выбраны темы 1, 2 и 3. Подставьте номера из своего отчёта. Номера тем могут отличаться от номеров лекций. Для семи вопросов укажите не более семи тем.</p>
+<div class="cmd"><code>Собери РА-1, темы 1-3. 4 варианта по 7 вопросов</code></div>
+<p class="small">Можно выбрать РА-1 или РА-2, от 4 до 10 вариантов, по 7–100 вопросов. Без указания тем агент берёт все активные темы. Если их больше, чем вопросов в варианте, перечислите нужные темы явно.</p>
+<aside><b>Если написано «Комплект пока не собран».</b> Нужно 28 разных подходящих заданий. Для каждой позиции требуются четыре вопроса одного типа по назначенной теме. Даже 28 вопросов суммарно не гарантируют сборку. В версии 0.5 нельзя задать нулевую квоту Т7.
+<ol><li>Посмотрите недостающие типы и темы в <b>Отчёт.txt</b>. При нехватке Т7 подготовьте несколько разных последовательностей по нужной теме по образцу из шага 3.</li>
+<li>Сохраните дополнительный материал в папке дисциплины. Дождитесь обработки. Агент повторит ожидающую сборку. Сверьте тему нового материала с планом.</li>
+<li>Если хотите поменять темы или параметры, отправьте <b>Отмени план</b>, дождитесь ответа и подайте новую команду сборки.</li></ol></aside>
+<h3>2. Сверьте черновик с ключами</h3>
+<p>Откройте в папке дисциплины <code>_Результаты\Черновики\РА-1_ред-…</code>. Берите номер редакции из отчёта. Сравните все варианты из «Студентам» с <b>Преподавателю\Ключи.xlsx</b> той же редакции. После перемешивания буквы ответов могут отличаться от банка.</p>
+<p>Если появился <b>Подсказки.txt</b>, замените один вопрос каждой указанной пары. Иначе выпуск заблокирован. Для замены пятого вопроса во втором варианте отправьте команду ниже.</p>
+<div class="cmd"><code>В РА-1 в варианте 2 замени вопрос 5</code></div>
+<p>Для замены нужен запасной вопрос того же типа и темы. При успехе появится новая редакция. Проверьте её ещё раз.</p>
+<h3>3. Утвердите проверенную редакцию</h3>
+<p>Подставьте <b>текущий номер</b> из <b>Отчёт.txt</b>. Следующая команда подходит при записи «РА-1, ред. 2. Черновик».</p>
+<div class="cmd"><code>Утверждаю РА-1, редакция 2</code></div>
+<p>Дождитесь отметки «Выпущено». Откройте <code>_Результаты\Выпуски\РА-1_ред-2</code> или папку с вашим номером редакции.</p>
+<div class="box check"><b>Перед выдачей</b>
+<label><input type="checkbox">Проверены все варианты, ключи и баллы одной редакции.</label>
+<label><input type="checkbox">Для группы выбраны только PDF или DOCX из папки «Студентам» в выпуске.</label>
+<label><input type="checkbox">Ключи, банк, черновики и отчёты остались у преподавателя.</label></div>
+<p class="small">Чтобы сохранить резервную копию дисциплины, отправьте <b>Резерв</b>. Завершить наблюдение можно клавишами <b>Ctrl+C</b> в первом окне. Для тренировки без модели откройте <b>02_Демо.cmd</b> и попробуйте команду замены в его окне. Пустая строка и Enter завершат демонстрацию.</p>
+<p class="small"><a href="00_Начните_здесь.txt">Полное руководство</a></p><footer><span>Архитектура компьютера и ОС &nbsp; · &nbsp; 4 из 4</span><a href="#start">Вернуться к началу ↑</a></footer></article>
+<script>
+for(const line of document.querySelectorAll('.cmd')){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent='Копировать';
+ button.addEventListener('click',async()=>{
+   const code=line.querySelector('code');
+   try{
+     await navigator.clipboard.writeText(code.textContent);
+     button.textContent='Скопировано';
+   }catch(error){
+     const r=document.createRange(),selection=window.getSelection();
+     r.selectNodeContents(code);
+     selection.removeAllRanges();
+     selection.addRange(r);
+     button.textContent='Нажмите Ctrl+C';
+   }
+   setTimeout(()=>{button.textContent='Копировать'},2400);
+ });
+ line.appendChild(button);
+}
+</script>
+</main></body></html>

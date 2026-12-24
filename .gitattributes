@@ -1,0 +1,5 @@
+*.cmd text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=crlf
+*.html text eol=lf
